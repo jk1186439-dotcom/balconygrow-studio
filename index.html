@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>阳台菜园 BalconyGrow — 现在种什么、今天浇谁</title><meta name="description" content="按你的日照、盆大小和所在地区推荐现在能种的菜，算好浇水节奏，出门还能生成代浇清单。纯本地、免登录、离线可用。">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body><div class="bg" aria-hidden="true"></div>
+<header><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14C12 9 8 6 3 6c0 5 3 8 9 8z"/><path d="M12 11c0-4 3-7 8-7 0 4-2.5 7-8 7z"/></svg></div>
+<div><h1>阳台菜园 <span>BalconyGrow</span></h1><p>现在种什么、今天浇谁、出门谁帮浇——一页说清</p></div>
+<button id="themeBtn" class="ghost" aria-label="切换深浅色">◐</button></header>
+<main>
+<section class="card"><h2>今天要浇的</h2><div id="overview" class="muted"></div><div id="today"></div>
+<p class="muted">浇完点「浇了」；发现土早就干透点「早就干了」，还很湿点「还湿着」——节奏会自动学着调整。间隔是参考，浇前摸一下土最准。</p></section>
+<section class="card"><h2>我的菜园</h2>
+<div class="row wrap"><label class="inline">地区<select id="region"><option value="north">东北/西北</option><option value="huabei">华北</option><option value="huadong" selected>华东/华中</option><option value="xinan">西南</option><option value="huanan">华南</option></select></label>
+<button id="demoBtn" class="ghost">恢复示例</button></div>
+<div id="plants"></div><p id="empty" class="muted" hidden>还没有种下任何东西，在下面挑一样开始吧。</p></section>
+<section class="card"><h2>种一盆新的</h2>
+<div class="grid">
+<label>作物<select id="cropSel"></select></label>
+<label>昵称<input id="nick" placeholder="如：窗边那盆"></label>
+<label>播种/定植日<input id="sowDate" type="date"></label>
+<label>盆容积（升）<input id="potL" type="number" min="0.5" step="0.5" value="10"></label>
+<label>盆口直径（厘米）<input id="potD" type="number" min="5" step="1" value="30"></label>
+<label>每天日照（小时）<input id="sunH" type="number" min="0" max="14" step="0.5" value="6"></label>
+<label>位置<input id="loc" placeholder="如：南阳台左角"></label>
+</div><div id="fitHint" class="hint"></div>
+<div class="row wrap"><button id="addBtn" class="primary">＋ 种下它</button>
+<button id="pasteBtn" class="ghost">粘贴批量导入</button><span id="errBox" class="err" role="alert"></span></div>
+<div id="pasteBox" hidden><textarea id="pasteText" rows="4" placeholder="每行：作物 播种日 盆升数 日照小时 位置&#10;小番茄 2026-03-15 10 6 南阳台&#10;生菜 2026-03-20 4 4"></textarea>
+<div class="row"><button id="pasteGo">解析导入</button><span id="pasteMsg" class="muted"></span></div></div></section>
+<section class="card"><h2>这个月种什么好</h2>
+<div class="grid"><label>我家日照（小时）<input id="recSun" type="number" min="0" max="14" step="0.5" value="6"></label>
+<label>最大的盆（升）<input id="recPot" type="number" min="0.5" step="0.5" value="10"></label></div>
+<div id="recList"></div><p class="muted">按日照、盆大小和当前月份的播种季打分；作物参数为通用园艺参考，各地小气候不同，请结合实际。</p></section>
+<section class="card"><h2>收获记录</h2><div id="harvestStat" class="hero"></div>
+<div class="grid"><label>哪一盆<select id="harvestSel"></select></label>
+<label>这次摘了（克）<input id="harvestG" type="number" min="1" step="1" placeholder="如 250"></label></div>
+<div class="row"><button id="harvestBtn" class="primary">记一笔收获</button><span id="harvestMsg" class="muted"></span></div></section>
+<section class="card"><h2>出门代浇清单</h2>
+<div class="grid"><label>出门日<input id="handStart" type="date"></label><label>回来日<input id="handEnd" type="date"></label></div>
+<div class="row wrap"><button id="handBtn" class="primary">生成清单</button><button id="copyHand" class="ghost">复制清单</button></div>
+<textarea id="handText" rows="6" placeholder="生成的清单会出现在这里，复制发给邻居或家人即可" readonly></textarea></section>
+<section class="card"><h2>备份与导出</h2>
+<div class="row wrap"><button id="csvBtn">导出菜园 CSV</button>
+<button id="jsonBtn" class="ghost">导出备份 JSON</button><label class="fileBtn">导入备份<input id="jsonFile" type="file" accept=".json" hidden></label>
+<button id="printBtn" class="ghost">打印</button></div>
+<p class="muted">全部数据只保存在本机浏览器，不上传、不登录。换设备前请先导出 JSON 备份。示例菜园为虚构数据。</p></section>
+</main><footer>BalconyGrow · MIT 开源 · <a href="https://github.com/jk1186439-dotcom/balconygrow-studio">GitHub</a></footer>
+<div id="toast" role="status"></div>
+<script src="core.js"></script><script src="app.js"></script></body></html>
